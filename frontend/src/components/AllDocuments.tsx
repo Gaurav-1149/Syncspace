@@ -6,8 +6,6 @@ import { deleteDocument } from '../hooks/docmenthook'
 const AllDocuments = ({ allWorkspaces, allDocuments, allRoles, setDocumentDialog , user}) => {
 
     const [deleteDialog, setDeleteDialog] = useState<boolean>(false)
-    console.log(allRoles);
-    console.log(allWorkspaces);
     
 
     const navigate = useNavigate()

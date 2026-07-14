@@ -85,7 +85,6 @@ export const renameDocument = async(workspaceId:string, documentId:string, title
 
 export const createDocument = async(id:string, name:string) => {
 
-    console.log(id);
     
 
         const res = await API.post(

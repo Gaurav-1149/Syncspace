@@ -7,7 +7,6 @@ const API = axios.create({
 API.interceptors.response.use(
     (res) => res,
     (err) => {
-        console.error("API Error", err)
         return Promise.reject(err)
     }
 )

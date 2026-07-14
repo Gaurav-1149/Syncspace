@@ -49,10 +49,8 @@ const Login = () => {
     }
 
     setIsSubmitting(true)
-    console.log(email, password);
     
     const res = await login(email, password)
-    console.log(res);
     
       setIsSubmitting(false)
 

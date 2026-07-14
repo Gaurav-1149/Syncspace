@@ -42,7 +42,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
 
   const debouncedSave = useMemo(() =>
     debounce(async (json) => {
-      console.log("inside debounce");
       
       setSaveState('saving...')
       try {
@@ -71,7 +70,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
     content: "",
     onUpdate: ({ editor }) => {
       if (!isProviderSynced.current) return
-      console.log("calling debounce");
       
       debouncedSave(editor.getJSON())
     }
@@ -89,7 +87,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
       hasLoadedInitialContent.current = true
 
       if (content && editor.isEmpty) {
-        console.log("content");
         editor.commands.setContent(content, { emitUpdate: false })
       }
     }
@@ -107,7 +104,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
 
   useEffect(() => {
     return () => {
-      console.log("destroy");
       debouncedSave.cancel()
       provider.destroy()
       ydoc.destroy()
@@ -118,7 +114,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
   const deleteFunction = async(workspaceId:string, id:string) => {
       
       const res = await deleteDocument(workspaceId, id)  
-      console.log(res);
 
       navigate("/")
 
@@ -127,7 +122,6 @@ const TextEditor = ({content, id, workspaceId, role, documentTitle}: {content: C
   const renameFunction = async(workspaceId:string, id:string, title:string) => {
       
       const res = await renameDocument(workspaceId, id, title)  
-      console.log(res);
 
       navigate("/")
 

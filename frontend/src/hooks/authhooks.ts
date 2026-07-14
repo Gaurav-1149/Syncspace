@@ -53,7 +53,6 @@ export const useLogout = () => {
     )
     setAuthUser(null)
     navigate('/login')
-    console.log("logged out successfully"); 
   }
 
   

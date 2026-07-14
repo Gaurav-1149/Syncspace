@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { allMembers, roleChanging } from '../hooks/docmenthook'
-import { createWorkspace, inviteMember } from '../hooks/workspacehook'
-import { Plus, Trash, User, User2, UserRoundArrowLeft } from 'lucide-react'
+import { createWorkspace, deleteWorkspaceapi, inviteMember } from '../hooks/workspacehook'
+import { Plus, Trash, Trash2, User, User2, UserRoundArrowLeft } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 const Members = ({allWorkspaces}) => {
 
@@ -9,6 +10,8 @@ const Members = ({allWorkspaces}) => {
     const [memberEmail, setMemberEmail] = useState<string | null>(null)
     const [workspaceId, setWorkspaceId] = useState<string | null>(null)
     const [newMemberDialog, setNewMemberDialog] = useState<boolean>(false)
+
+    const navigate = useNavigate()
 
 
     const newMember = async(workspaceId, memberEmail) => {
@@ -30,6 +33,19 @@ const Members = ({allWorkspaces}) => {
   
     }
 
+    let [deleteDialog, setdeleteDialog] = useState<boolean>(false)
+    let [deleteWorkspace, setdeleteWorkspace] = useState<string |null>(null)
+  
+    const deleteFunction = async(workspaceId:string) => {
+        
+      const res = await deleteWorkspaceapi(workspaceId) 
+      setdeleteDialog(false)
+      setdeleteWorkspace(null)
+  
+      navigate("/")
+  
+  }
+
     const roleChange = async(workspaceId, id, newRole) => {
 
         await roleChanging(workspaceId, id, newRole)
@@ -41,7 +57,6 @@ const Members = ({allWorkspaces}) => {
         const init = async() => {
 
             const res = await allMembers(allWorkspaces)
-            console.log(res);
             setAllMember(res)
 
         }
@@ -72,7 +87,10 @@ const Members = ({allWorkspaces}) => {
             return ( <div className=' p-10 mb-10 w-full  m-4 bg-[#141414] border border-white/20 rounded-2xl'>
                         <div className='pb-2 flex justify-between'>
                         <p className='text-2xl'>{w.name}</p>
+                        <div className='flex gap-3'>
+                        <button className='pr-3 opacity-60' onClick={() => {setdeleteDialog(true); setdeleteWorkspace(w.id)}}> <Trash2/></button>
                         <button className='p-2 h-fit bg-[#4BE277]/90 text-black rounded flex items-center gap-2' onClick={() => {setNewMemberDialog(true); setWorkspaceId(w.id)}}> <UserRoundArrowLeft/> Invite New Member</button>
+                        </div>
                         </div>
                         <div className='flex justify-start gap-10 flex-wrap'>
                             {workspaceMembers.map((m) => 
@@ -120,6 +138,13 @@ const Members = ({allWorkspaces}) => {
         <button className='w-fit p-2 rounded-lg bg-[#4be277] text-black' onClick={()=> addWorkspace(newWorkspace)}>Create</button>
         </div>
       </div> }
+      {deleteDialog && <div className='bg-[#141414] border border-white/20 rounded-lg px-10 pt-10 pb-10 space-y-7 z-30 absolute top-2/5 left-2/5 flex flex-col justify-center'>
+                        <p>Are you sure you want to delete the page?</p>
+                        <div className='w-full flex justify-evenly'>
+                        <button className='border w-fit p-2 rounded-lg ' onClick={() => setdeleteDialog(false)}>Cancel</button>
+                        <button className='w-fit p-2 rounded-lg bg-[#c70000] text-black' onClick={()=> deleteFunction(deleteWorkspace)}>Delete</button>
+                        </div>
+                      </div> }
     </div>
   )
 }

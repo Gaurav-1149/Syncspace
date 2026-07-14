@@ -1,4 +1,4 @@
-import { Bell, FileText, LayoutDashboard, LogOut, Plus, SquircleDashed, Trash2, Users } from 'lucide-react'
+import { Bell, LogOut, Plus, Search } from 'lucide-react'
 import logo from "../assets/logo.png"
 import { useUser } from '../context/authContext'
 import { useLogout } from '../hooks/authhooks'
@@ -13,8 +13,9 @@ import Members from '../components/Members'
 
 
 
-export const Home = () => {
-
+const Home = () => {
+  
+    
   const navigate = useNavigate()
 
   const {authUser} = useUser()
@@ -56,17 +57,7 @@ export const Home = () => {
   }
 
   
-  let [deleteDialog, setdeleteDialog] = useState<boolean>(false)
-  let [deleteWorkspace, setdeleteWorkspace] = useState<string |null>(null)
 
-  const deleteFunction = async(workspaceId:string) => {
-      
-    const res = await deleteWorkspaceapi(workspaceId) 
-    setdeleteDialog(false)
-
-    navigate("/")
-
-}
 
   
   useEffect(() => {
@@ -88,84 +79,55 @@ export const Home = () => {
     
   },[])
 
+
+
+
   return (
-    <div>
-     {allWorkspaces && allDocuments && <div className='grid grid-cols-6 h-screen'>
-      {/* sidebar */}
-        <div className='h-screen bg-[#F2F0EF] flex flex-col justify-between pb-3'>
-          <div className='p-4 space-y-5 rounded-r-4xl'>
-          <div className='flex space-x-2 items-center'>
-            <img src={logo} alt="" className='h-10'/>
-            <div>
-            <p className='text-2xl '>Syncspace</p>
-            <p className='opacity-60'>workspace</p>
+    <div className='min-h-screen w-full px-7 overflow-x-hidden bg-[#050a07] text-white '>
+
+        {/* Navbar */}
+
+        <header className=' mt-10 flex min-h-16 flex-wrap items-center justify-between gap-5 border border-[#1b2c22] bg-[linear-gradient(120deg,#0c130f,#101610)] px-7 py-3'>
+          <div className='flex flex-wrap items-center gap-7'>
+          <div className='flex items-center gap-3'>
+            <img src={logo} alt="Syncspace" className='h-8 w-8 object-contain'/>
+            <div className='leading-none'>
+              <p className='text-[17px] font-bold tracking-[.2em] text-[#49ea82]'>SYNCSPACE</p>
+              <p className='mt-1 text-[8px] tracking-[.2em] text-[#7c8981]'>ENG-CORE_OS // V 3.4</p>
             </div>
           </div>
-          <div>
-            <button className='w-full py-2 rounded-lg flex item-center justify-center space-x-2 bg-green-500' onClick={() => setDocumentDialog(true)}>
-              <Plus className='h-5'/>
-              <p>New doc</p> 
+          <nav className='flex items-center gap-2 text-[10px] tracking-[.13em] text-[#89958d]' >
+            <button className={`rounded-full px-4 py-2 transition ${currentPage === 'Dashboard' ? 'border border-[#23663b] bg-[#10341e] text-[#4be277]' : 'hover:text-[#4be277]'}`} onClick={() => setCurrentPage('Dashboard')}>
+              DASHBOARD
             </button>
+            <button className={`rounded-full px-4 py-2 transition ${currentPage === 'allDocuments' ? 'border border-[#23663b] bg-[#10341e] text-[#4be277]' : 'hover:text-[#4be277]'}`} onClick={() => setCurrentPage('allDocuments')}>
+              DOCUMENTS
+            </button>
+            <button className={`rounded-full px-4 py-2 transition ${currentPage === 'Members' ? 'border border-[#23663b] bg-[#10341e] text-[#4be277]' : 'hover:text-[#4be277]'}`} onClick={() => setCurrentPage('Members')}>
+              TEAM
+            </button>
+            <button className={`hidden rounded-full px-4 py-2 transition sm:block ${currentPage === 'Nodes' ? 'border border-[#23663b] bg-[#10341e] text-[#4be277]' : 'hover:text-[#4be277]'}`} onClick={() => setCurrentPage('Nodes')}>
+              NODES
+            </button>
+          </nav>
           </div>
-          <div className='space-y-2' >
-            <button className='w-full p-2 flex space-x-2 hover:bg-black/10 border-l-2 focus:bg-black/10' onClick={() => setCurrentPage('Dashboard')}>
-              <LayoutDashboard/>
-              <p>Dashboard</p>
-            </button>
-            <button className='w-full p-2 flex space-x-2 hover:bg-black/10 border-l-2 focus:bg-black/10' onClick={() => setCurrentPage('allDocuments')}>
-              <FileText/>
-              <p>All Docs</p>
-            </button>
-            <button className='w-full p-2 flex space-x-2 hover:bg-black/10 border-l-2 focus:bg-black/10' onClick={() => setCurrentPage('Members')}>
-              <Users/>
-              <p>Members</p>
-            </button>
-            <button className='w-full p-2 flex space-x-2 hover:bg-black/10 border-l-2 focus:bg-black/10'>
-              <Bell/>
-              <p>Notifications</p>
-            </button>
-          </div>
-          <div>
-            <div><p className='opacity-60 text-sm'>WORKSPACES</p></div>
-            <div className=' max-h-60 overflow-scroll'>
-              {allWorkspaces.map((workspace) =>(
-                <div className='flex items-center focus:bg-black/10 hover:bg-black/10 px-2'>
-                  <SquircleDashed />
-                <button 
-                className='w-full p-2 flex space-x-2 '
-                key={workspace.id}>
-                {workspace.name}
-                </button>
-                <button className='p-2 hover:bg-white/60 rounded-lg'><Trash2 className='h-5' onClick={() => {setdeleteDialog(true); setdeleteWorkspace(workspace.id)}}/></button>
-                </div>
-              ))}
+          <div className='flex items-center gap-4'>
+            <label className='hidden items-center gap-3 rounded-full border border-[#26352c] bg-[#111812] px-4 py-2 text-[#65806d] lg:flex'>
+              <Search size={13}/><input className='w-40 bg-transparent text-[11px] tracking-[.08em] outline-none placeholder:text-[#4b5b50]' placeholder='Execute search command...' />
+            </label>
+            <Bell size={16} className='text-[#a6b1aa]'/>
+            <div className='hidden border-l border-[#2c3830] pl-4 text-right sm:block'>
+              <p className='text-[10px] tracking-[.12em] text-[#d9e0dc]'>{authUser?.name || 'USER'}</p>
+              <p className='mt-1 text-[8px] tracking-[.14em] text-[#4be277]'>OWNER</p>
             </div>
+            <button aria-label='Log out' className='rounded-full border border-[#26352c] p-2 text-[#97a59c] transition hover:border-[#4be277] hover:text-[#4be277]' onClick={(e)=> {e.preventDefault(); logout();} }><LogOut size={15}/></button>
           </div>
-          </div>
-          <div className='px-5 flex items-center justify-between'>
-            <div>
-              <p className='text-lg '>{authUser.name}</p>
-              <p className='opacity-60'>Owner</p>
-            </div>
-            <div onClick={(e)=> {e.preventDefault(); logout();} }><LogOut/></div>
-          </div>
-        </div>
-        <div className='col-span-5 h-full bg-neutral-100'>
-          {/* Navbar */}
-          <div className='px-6 py-4 flex justify-between items-center border-b'>
-            <p className='text-xl font-bold'>Dashboard</p>
-            <div className='flex items-center space-x-6'>
-              <input type="text" placeholder='search files...' className='border opacity-60  px-3 py-1 rounded-lg'/>
-              <div><Bell/></div>
-              <button className='w-fit px-3 py-2 rounded-lg flex item-center justify-center space-x-2 bg-blue-400' onClick={() => setWorkspaceDialog(true)}>
-              <Plus className='h-5'/>
-              <p>New Workspace</p> 
-            </button>
-            </div>
-          </div>
+        </header>
+        <div>
+            <div className='col-span-5 h-full '>
          {/* Main */}
          {currentPage=== 'Dashboard' && allWorkspaces && allDocuments ? <Dashboard setCurrentPage={setCurrentPage} allWorkspaces={allWorkspaces} allDocuments={allDocuments}/>: ""}
-         {currentPage=== 'allDocuments' && allWorkspaces && allDocuments ? <AllDocuments allWorkspaces={allWorkspaces} allDocuments={allDocuments} allRoles={members}/>: ""}
+         {currentPage=== 'allDocuments' && allWorkspaces && allDocuments ? <AllDocuments allWorkspaces={allWorkspaces} allDocuments={allDocuments} allRoles={members} setDocumentDialog={setDocumentDialog} user={authUser}/>: ""}
           {currentPage ==='Members' && allWorkspaces && allDocuments && members ? <Members allWorkspaces={allWorkspaces} allMembers={members}/> : ""}
 
 
@@ -180,7 +142,7 @@ export const Home = () => {
       </div> }
 
       {/* New Document */}
-         {documentDialog && <div className='bg-[#F2F0EF] border rounded-lg px-10 pt-10 pb-10 space-y-7 z-30 absolute top-2/5 left-2/5 flex flex-col justify-center'>
+         {documentDialog && <div className='bg-[#141414] border border-white/20 rounded-lg px-10 pt-10 pb-10 space-y-7 z-30 absolute top-2/5 left-2/5 flex flex-col justify-center'>
         <p>Please enter new Document name</p>
 
         <input type="text" className='w-full h-8 border rounded px-2' placeholder='Document name' value={newDocument} onChange={(e) => setNewDocument(e.target.value)}/>
@@ -191,22 +153,35 @@ export const Home = () => {
         ))}
         </select>
         <div className='w-full flex justify-evenly'>
-        <button className='border w-fit p-2 rounded-lg bg-white' onClick={() => setDocumentDialog(false)}>Cancel</button>
+        <button className='border w-fit p-2 rounded-lg ' onClick={() => setDocumentDialog(false)}>Cancel</button>
         <button className='w-fit p-2 rounded-lg bg-green-500 ' onClick={() => addDocument(newDocument, newDocumentWorkspaceId)} >Create</button>
         </div>
       </div> }
 
-      {/* Delete  Workspace */}
-      {deleteDialog && <div className='bg-[#F2F0EF] border rounded-lg px-10 pt-5 pb-10 space-y-10 z-30 absolute top-1/3 right-1/3 flex flex-col justify-center'>
-        <p>Are you sure you want to delete the page?</p>
+       {/* New Document */}
+       {documentDialog && <div className='bg-[#141414] border border-white/20 rounded-lg px-10 pt-10 pb-10 space-y-7 z-30 absolute top-2/5 left-2/5 flex flex-col justify-center w-1/4'>
+        <p>Please enter new Document name</p>
+
+        <input type="text" className='w-full h-8 border rounded px-2' placeholder='Document name' value={newDocument} onChange={(e) => setNewDocument(e.target.value)}/>
+        <select value={newDocumentWorkspaceId} onChange={(e) => setNewDocumentWorkspaceId(e.target.value)} >
+          <option value="" disabled> Select workspace</option>
+        {allWorkspaces.map((workspace) =>(
+          <option value={workspace.id} key={workspace.id}>{workspace.name}</option>
+        ))}
+        </select>
         <div className='w-full flex justify-evenly'>
-        <button className='border w-fit p-2 rounded-lg bg-white' onClick={() => setdeleteDialog(false)}>Cancel</button>
-        <button className='border w-fit p-2 rounded-lg bg-[#c70000] text-white' onClick={()=> deleteFunction(deleteWorkspace)}>Delete</button>
+        <button className='border w-fit p-2 rounded-lg ' onClick={() => setDocumentDialog(false)}>Cancel</button>
+        <button className='w-fit p-2 rounded-lg bg-green-500 ' onClick={() => addDocument(newDocument, newDocumentWorkspaceId)} >Create</button>
         </div>
       </div> }
+
         </div>
-      </div>
-}
+        </div>
+        <button className='flex items-center p-4 rounded-full gap-2 bg-[#141414] border border-white/20 fixed bottom-5 left-2/5' onClick={() => setDocumentDialog(true)}>
+        <Plus className='text-[#4be277]'/>
+        INITIAIZE NEW DOC</button>
     </div>
   )
 }
+
+export default Home
